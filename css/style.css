@@ -506,7 +506,7 @@ a {
   align-items: flex-start;
   justify-content: flex-start;
   margin: 0 0 -1px;
-  padding: 6px 0 16px;
+  padding: 10px 0 18px;
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -517,60 +517,68 @@ a {
   transition: color 0.2s, border-color 0.2s;
 }
 
-/* The category is the one place on the page marked by hand: a wavy
-   highlighter stroke drawn under the word as you point at it, rather than
-   the flat wash that links and selections get. isolate keeps the stroke behind its own word and
-   in front of the page. */
+/* Three levels, each a clear step from the last: the category is a light
+   word in the accent, the question under it is the bold line that carries
+   the tab, and the description below the row is quieter than both.
+
+   The category is also the one place on the page marked by hand: pointing
+   at a thread draws a highlighter loop around the word, rather than the
+   flat wash that links and selections get. isolate keeps the loop behind
+   its own word and in front of the page. */
 .tab .label {
   position: relative;
   isolation: isolate;
-  margin-bottom: 9px;
-  font-size: 18px;
-  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
 }
 
 .tab .wave {
   position: absolute;
   z-index: -1;
-  left: -5px;
-  bottom: -5px;
-  width: calc(100% + 10px);
-  height: 12px;
+  left: -11px;
+  bottom: -8px;
+  width: calc(100% + 22px);
+  height: calc(100% + 15px);
   overflow: visible;
 }
 
 .tab .wave path {
   fill: none;
   stroke: var(--marker-strong);
-  stroke-width: 6;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   /* Undrawn at rest: the dash is the whole path, pushed off its start.
-     Pointing at a thread, or choosing it, pulls the stroke across. */
+     Pointing at a thread, or choosing it, pulls the pen round the word. */
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+  /* Also hidden outright at rest: a stretched path measures its dash a
+     little short, which would otherwise leave a fleck at the pen's start. */
+  opacity: 0;
+  transition: stroke-dashoffset 0.65s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.12s;
 }
 
-.tab .title { font-size: 15.5px; line-height: 1.4; }
+.tab .title { font-size: 19px; font-weight: 700; line-height: 1.3; }
 
 /* The catch-all is not a thread: no category, no stroke, set small at the
    end of the row and level with the first line of the others. */
-.tab.other { flex: 0 0 auto; padding-top: 10px; }
-.tab.other .title { font-size: 14px; }
+.tab.other { flex: 0 0 auto; padding-top: 11px; }
+.tab.other .title { font-size: 14px; font-weight: 400; }
 
 .tab[aria-selected="true"] { border-bottom-color: var(--accent-strong); color: var(--ink); }
-.tab[aria-selected="true"] .label { color: var(--accent-strong); }
-.tab[aria-selected="true"] .wave path { stroke-dashoffset: 0; }
+.tab:not([aria-selected="true"]) .label { opacity: 0.75; }
+.tab[aria-selected="true"] .wave path { stroke-dashoffset: 0; opacity: 1; }
 
 .tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
   .tab:hover { color: var(--ink); }
-  .tab:hover .wave path { stroke-dashoffset: 0; }
+  .tab:hover .wave path { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* Without motion the stroke simply appears. */
@@ -594,7 +602,7 @@ a {
   white-space: nowrap;
 }
 
-.tabbed .thread > .lede { margin-bottom: 26px; padding: 0 28px; color: var(--ink); }
+.tabbed .thread > .lede { margin-bottom: 26px; padding: 0 28px; font-size: 15.5px; color: var(--body-grey); }
 
 @media (prefers-reduced-motion: no-preference) {
   .tabbed .thread:not([hidden]) { animation: thread-in 0.3s ease-out; }
@@ -1089,13 +1097,14 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
   .tabs { flex-direction: column; gap: 0; border-bottom: 0; margin-bottom: 22px; }
   .tab {
     margin: 0;
-    padding: 10px 0 12px 16px;
+    padding: 14px 0 12px 20px;
     border-bottom: 0;
     border-left: 3px solid var(--rule);
   }
   .tab.other { padding-top: 10px; }
   .tab[aria-selected="true"] { border-left-color: var(--accent-strong); }
-  .tab .label { font-size: 17px; margin-bottom: 7px; }
+  .tab .label { margin-bottom: 10px; }
+  .tab .title { font-size: 17.5px; }
   .tabbed .thread > .lede { padding: 0; }
 
   /* --- works ---------------------------------------------------- */
