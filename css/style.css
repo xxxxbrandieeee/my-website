@@ -455,9 +455,9 @@ a {
 
 /* --- research threads ------------------------------------------ */
 
-/* A quiet pointer under a section heading, set to the right edge. */
+/* A quiet pointer above a section heading, set to the right edge. */
 .section-note {
-  margin: -16px 0 6px;
+  margin: 0 0 10px;
   text-align: right;
   font-size: 15px;
   color: var(--muted);
@@ -502,9 +502,9 @@ a {
   display: flex;
   align-items: stretch;
   gap: 28px;
-  /* Below the rule, the same 16px that separates one paper card from the
-     next, less the few pixels of leading the paragraph brings with it. */
-  margin: 6px 0 12px;
+  /* Below the rule, a little more than the 16px that separates one paper
+     card from the next, so the description has room to breathe. */
+  margin: 0 0 17px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -573,7 +573,7 @@ a {
   transition: stroke-dashoffset 0.8s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.12s;
 }
 
-.tab .title { font-size: 18px; font-weight: 400; -webkit-text-stroke: 0.4px currentColor; line-height: 1.3; }
+.tab .title { font-size: 17px; font-weight: 400; -webkit-text-stroke: 0.4px currentColor; line-height: 1.3; }
 
 /* A thread that is neither chosen nor pointed at recedes: its question
    goes faint and its category drops to the light accent. Choosing or
@@ -611,7 +611,7 @@ a {
   white-space: nowrap;
 }
 
-.tabbed .thread > .lede { margin-bottom: 12px; color: var(--body-grey); }
+.tabbed .thread > .lede { margin-bottom: 17px; color: var(--body-grey); }
 
 @media (prefers-reduced-motion: no-preference) {
   .tabbed .thread:not([hidden]) { animation: thread-in 0.3s ease-out; }
@@ -1113,7 +1113,7 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
   }
   .tab[aria-selected="true"] { border-left-color: var(--accent-strong); }
   .tab .label { margin-bottom: 10px; }
-  .tab .title { font-size: 17.5px; }
+  .tab .title { font-size: 16.5px; }
 
   /* --- works ---------------------------------------------------- */
 
