@@ -30,7 +30,7 @@
   --ui: "Instrument Sans", var(--sans);
   /* Wide enough for a sidebar that carries the news list as well as the
      profile, with a full reading column beside it. */
-  --page: 1480px;
+  --page: 1300px;
 }
 
 * { box-sizing: border-box; }
