@@ -260,7 +260,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 26px;
   letter-spacing: 0.02em;
   color: var(--accent-strong);
@@ -453,9 +453,9 @@ a {
 
 /* A quiet pointer under a section heading, set to the right edge. */
 .section-note {
-  margin: -12px 0 12px;
+  margin: -10px 0 14px;
   text-align: right;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -533,16 +533,17 @@ a {
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0.02em;
-  color: var(--accent-strong);
+  color: inherit;
+  transition: color 0.2s;
 }
 
 .tab .wave {
   position: absolute;
   z-index: -1;
-  left: -11px;
-  bottom: -8px;
-  width: calc(100% + 22px);
-  height: calc(100% + 15px);
+  left: -12px;
+  top: -8px;
+  width: calc(100% + 24px);
+  height: calc(100% + 17px);
   overflow: visible;
 }
 
@@ -560,24 +561,23 @@ a {
   /* Also hidden outright at rest: a stretched path measures its dash a
      little short, which would otherwise leave a fleck at the pen's start. */
   opacity: 0;
-  transition: stroke-dashoffset 0.65s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.12s;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.12s;
 }
 
-.tab .title { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.tab .title { font-size: 18px; font-weight: 700; line-height: 1.3; }
 
-/* The catch-all is not a thread: no category, no stroke, set small at the
-   end of the row and level with the first line of the others. */
-.tab.other { flex: 0 0 auto; padding-top: 11px; }
-.tab.other .title { font-size: 14px; font-weight: 400; }
-
+/* A thread that is neither chosen nor pointed at is greyed out whole, in
+   the page's one muted grey; choosing or pointing brings back the ink and
+   the full accent. */
 .tab[aria-selected="true"] { border-bottom-color: var(--accent-strong); color: var(--ink); }
-.tab:not([aria-selected="true"]) .label { opacity: 0.75; }
+.tab[aria-selected="true"] .label { color: var(--accent-strong); }
 .tab[aria-selected="true"] .wave path { stroke-dashoffset: 0; opacity: 1; }
 
 .tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
   .tab:hover { color: var(--ink); }
+  .tab:hover .label { color: var(--accent-strong); }
   .tab:hover .wave path { stroke-dashoffset: 0; opacity: 1; }
 }
 
@@ -587,9 +587,9 @@ a {
 }
 
 /* The tab already says what the thread is, so the panel opens straight on
-   its description. That paragraph is inset to the cards' inner edge, so it
-   lines up with what is inside them rather than with their borders. The
-   heading stays for screen readers. */
+   its description, set to the same measure as the introduction at the
+   top of the page and in the same grey as the venue lines. The heading
+   stays for screen readers. */
 .tabbed .thread { margin-top: 0; }
 .tabbed .thread[hidden] { display: none; }
 
@@ -602,7 +602,7 @@ a {
   white-space: nowrap;
 }
 
-.tabbed .thread > .lede { margin-bottom: 26px; padding: 0 28px; font-size: 15.5px; color: var(--body-grey); }
+.tabbed .thread > .lede { margin-bottom: 26px; color: var(--body-grey); }
 
 @media (prefers-reduced-motion: no-preference) {
   .tabbed .thread:not([hidden]) { animation: thread-in 0.3s ease-out; }
@@ -1101,11 +1101,9 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
     border-bottom: 0;
     border-left: 3px solid var(--rule);
   }
-  .tab.other { padding-top: 10px; }
   .tab[aria-selected="true"] { border-left-color: var(--accent-strong); }
   .tab .label { margin-bottom: 10px; }
   .tab .title { font-size: 17.5px; }
-  .tabbed .thread > .lede { padding: 0; }
 
   /* --- works ---------------------------------------------------- */
 
