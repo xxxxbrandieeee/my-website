@@ -14,12 +14,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Instrument+Sans:wght@500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>
+// Follow the visitor's system setting for light or dark.
 (function () {
-  var saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (e) {}
-  var dark = saved ? saved === 'dark'
-    : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  var apply = function () {
+    document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light';
+  };
+  apply();
+  dark.addEventListener('change', apply);
 })();
 </script>
 </head>
@@ -49,10 +51,6 @@
     <a href="index.html#about-me">ABOUT</a>
     <a href="index.html#research">RESEARCH</a>
     <a class="active" href="paper.html">PUBLICATIONS</a>
-    <button class="theme-toggle" type="button">
-      <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-      <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-    </button>
   </div>
 </nav>
 
@@ -274,37 +272,6 @@
 </footer>
 
 <script>
-// Theme toggle. Writes the choice to localStorage so it sticks, and keeps
-// following the system setting until the visitor actually picks one.
-(function () {
-  var root = document.documentElement;
-  var btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
-
-  var sync = function () {
-    var dark = root.dataset.theme === 'dark';
-    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    btn.setAttribute('aria-pressed', String(dark));
-  };
-
-  btn.addEventListener('click', function () {
-    var dark = root.dataset.theme !== 'dark';
-    root.dataset.theme = dark ? 'dark' : 'light';
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-    sync();
-  });
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-    var saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (saved) return;
-    root.dataset.theme = e.matches ? 'dark' : 'light';
-    sync();
-  });
-
-  sync();
-})();
-
 // Scroll behaviour: a reading-progress fill on the nav's top rule, and
 // section headings and work cards rising into place as they arrive.
 (function () {
