@@ -189,7 +189,7 @@
     <p class="section-note"><a href="paper.html">See all publications <span aria-hidden="true">&rarr;</span></a></p>
 
     <section class="thread">
-      <h3><span class="label">State</span>What AI does to human thinking</h3>
+      <h3><span class="label">States</span>What AI does to human thinking</h3>
       <p class="lede">AI is changing the way people think, shifting thinking work from doing to judging AI&rsquo;s output and deciding how to use it. I explore how people think with AI across time scales, from single interactions to long-term change. I examine this in both work (e.g., hiring) and nonwork (e.g., entertainment) domains of life.</p>
 
       <article class="work">
@@ -234,7 +234,7 @@
     </section>
 
     <section class="thread">
-      <h3><span class="label">Dynamics</span>How judgment standards shift</h3>
+      <h3><span class="label">Dynamics</span>How judgment standards shift and feed back into thinking</h3>
       <p class="lede">Even without using AI, people&rsquo;s standards for judging AI&rsquo;s output are subject to change in AI-infused information environments. I explore how shared judgment standards evolve and feed back into thinking.</p>
 
       <article class="work">
@@ -602,6 +602,13 @@
   var threads = Array.prototype.slice.call(section.querySelectorAll('.thread'));
   if (threads.length < 2) return;
 
+  // Three slightly different strokes, so no two labels are marked alike.
+  var WAVES = [
+    'M2 7 C9 1 17 11 26 6 S43 2 52 7 S69 11 78 5 S92 3 98 7',
+    'M2 6 C11 11 19 2 29 7 S46 10 55 5 S72 2 81 7 S93 9 98 5',
+    'M2 8 C8 3 18 3 26 7 S42 11 51 6 S67 1 77 6 S91 10 98 6'
+  ];
+
   var list = document.createElement('div');
   list.className = 'tabs';
   list.setAttribute('role', 'tablist');
@@ -619,13 +626,14 @@
     tab.setAttribute('role', 'tab');
 
     if (label) {
-      var num = document.createElement('span');
-      num.className = 'num';
-      num.textContent = '0' + (i + 1);
+      // The category word, with a hand-drawn highlighter stroke under it.
+      // pathLength lets CSS draw the stroke on without knowing its length.
       var lab = document.createElement('span');
       lab.className = 'label';
       lab.textContent = label.textContent;
-      tab.appendChild(num);
+      lab.insertAdjacentHTML('beforeend',
+        '<svg class="wave" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path pathLength="1" d="' + WAVES[i % WAVES.length] + '"/></svg>');
       tab.appendChild(lab);
     }
     var t = document.createElement('span');

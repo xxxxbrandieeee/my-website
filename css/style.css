@@ -488,88 +488,94 @@ a {
 
 /* --- thread tabs ------------------------------------------------ */
 
-/* Built in script from the thread headings. Each thread is a card with
-   its number, its one-word category and its question; the chosen one
-   fills with the accent. Everything hangs from the top edge, so cards of
-   different lengths still line up. */
+/* Built in script from the thread headings. A plain row: the category
+   word, the question under it, and a rule along the foot that turns purple
+   under the chosen thread. Everything hangs from the top edge. */
 .tabs {
   display: flex;
   align-items: stretch;
-  gap: 12px;
-  margin: 6px 0 28px;
+  gap: 28px;
+  margin: 10px 0 28px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .tab {
   flex: 1 1 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-content: start;
-  column-gap: 14px;
-  margin: 0;
-  padding: 16px 18px 18px;
-  background: var(--card-bg);
-  border: 1px solid var(--accent-line);
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin: 0 0 -1px;
+  padding: 6px 0 16px;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
   font: inherit;
   text-align: left;
-  color: var(--body-grey);
-  cursor: pointer;
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
-}
-
-.tab .num {
-  grid-row: 1 / span 2;
-  font-family: var(--serif);
-  font-size: 38px;
-  line-height: 0.95;
-  color: var(--accent-soft);
-}
-
-.tab .label {
-  margin-bottom: 3px;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--accent-strong);
-}
-
-.tab .title { grid-column: 2; font-size: 17px; line-height: 1.3; }
-
-/* The catch-all is not a thread, so it gets no card: a short plain link
-   at the end of the row, level with the first line of the others. */
-.tab.other {
-  flex: 0 0 auto;
-  grid-template-columns: auto;
-  padding: 17px 6px 0 10px;
-  background: none;
-  border-color: transparent;
   color: var(--muted);
-}
-.tab.other .title { grid-column: 1; font-size: 14px; }
-
-.tab[aria-selected="true"] {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: var(--on-accent);
-}
-.tab[aria-selected="true"] .num,
-.tab[aria-selected="true"] .label { color: var(--on-accent); }
-.tab[aria-selected="true"] .label { opacity: 0.8; }
-
-.tab.other[aria-selected="true"] {
-  background: none;
-  border-color: transparent;
-  color: var(--accent-strong);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
 }
 
-.tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+/* The category is the one place on the page marked by hand: a wavy
+   highlighter stroke drawn under the word as you point at it, rather than
+   the flat wash that links and selections get. isolate keeps the stroke behind its own word and
+   in front of the page. */
+.tab .label {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 9px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.tab .wave {
+  position: absolute;
+  z-index: -1;
+  left: -5px;
+  bottom: -5px;
+  width: calc(100% + 10px);
+  height: 12px;
+  overflow: visible;
+}
+
+.tab .wave path {
+  fill: none;
+  stroke: var(--marker-strong);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  /* Undrawn at rest: the dash is the whole path, pushed off its start.
+     Pointing at a thread, or choosing it, pulls the stroke across. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.tab .title { font-size: 15.5px; line-height: 1.4; }
+
+/* The catch-all is not a thread: no category, no stroke, set small at the
+   end of the row and level with the first line of the others. */
+.tab.other { flex: 0 0 auto; padding-top: 10px; }
+.tab.other .title { font-size: 14px; }
+
+.tab[aria-selected="true"] { border-bottom-color: var(--accent-strong); color: var(--ink); }
+.tab[aria-selected="true"] .label { color: var(--accent-strong); }
+.tab[aria-selected="true"] .wave path { stroke-dashoffset: 0; }
+
+.tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .tab:not([aria-selected="true"]):hover { border-color: var(--accent-soft); color: var(--ink); }
-  .tab.other:not([aria-selected="true"]):hover { border-color: transparent; }
+  .tab:hover { color: var(--ink); }
+  .tab:hover .wave path { stroke-dashoffset: 0; }
+}
+
+/* Without motion the stroke simply appears. */
+@media (prefers-reduced-motion: reduce) {
+  .tab .wave path { transition: none; }
 }
 
 /* The tab already says what the thread is, so the panel opens straight on
@@ -1078,12 +1084,18 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
     color: var(--on-accent);
   }
 
-  /* Too narrow for a row of cards: they stack. */
-  .tabs { flex-direction: column; gap: 8px; margin-bottom: 22px; }
-  .tab { padding: 12px 14px 14px; }
-  .tab .num { font-size: 32px; }
-  .tab .title { font-size: 16px; }
-  .tab.other { padding: 8px 14px 0; }
+  /* Too narrow for a row of tabs: they stack, and the marker moves from
+     the foot of the tab to its side. */
+  .tabs { flex-direction: column; gap: 0; border-bottom: 0; margin-bottom: 22px; }
+  .tab {
+    margin: 0;
+    padding: 10px 0 12px 16px;
+    border-bottom: 0;
+    border-left: 3px solid var(--rule);
+  }
+  .tab.other { padding-top: 10px; }
+  .tab[aria-selected="true"] { border-left-color: var(--accent-strong); }
+  .tab .label { font-size: 17px; margin-bottom: 7px; }
   .tabbed .thread > .lede { padding: 0; }
 
   /* --- works ---------------------------------------------------- */
