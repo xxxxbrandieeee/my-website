@@ -457,7 +457,7 @@ a {
 
 /* A quiet pointer under a section heading, set to the right edge. */
 .section-note {
-  margin: -10px 0 14px;
+  margin: -16px 0 6px;
   text-align: right;
   font-size: 15px;
   color: var(--muted);
@@ -502,7 +502,9 @@ a {
   display: flex;
   align-items: stretch;
   gap: 28px;
-  margin: 10px 0 28px;
+  /* Below the rule, the same 16px that separates one paper card from the
+     next, less the few pixels of leading the paragraph brings with it. */
+  margin: 6px 0 12px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -513,7 +515,7 @@ a {
   align-items: flex-start;
   justify-content: flex-start;
   margin: 0 0 -1px;
-  padding: 10px 0 18px;
+  padding: 10px 0 12px;
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -609,7 +611,7 @@ a {
   white-space: nowrap;
 }
 
-.tabbed .thread > .lede { margin-bottom: 26px; color: var(--body-grey); }
+.tabbed .thread > .lede { margin-bottom: 12px; color: var(--body-grey); }
 
 @media (prefers-reduced-motion: no-preference) {
   .tabbed .thread:not([hidden]) { animation: thread-in 0.3s ease-out; }
