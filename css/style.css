@@ -579,14 +579,14 @@ a {
    goes faint and its category drops to the light accent. Choosing or
    pointing brings back the ink and the full accent. */
 .tab[aria-selected="true"] { border-bottom-color: var(--accent-strong); color: var(--ink); }
-.tab[aria-selected="true"] .label { color: var(--accent-strong); }
+.tab[aria-selected="true"] .label { color: var(--accent-strong); -webkit-text-stroke: 0.3px currentColor; }
 .tab[aria-selected="true"] .wave path { stroke-dashoffset: 0; opacity: 1; }
 
 .tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
   .tab:hover { color: var(--ink); }
-  .tab:hover .label { color: var(--accent-strong); }
+  .tab:hover .label { color: var(--accent-strong); -webkit-text-stroke: 0.3px currentColor; }
   .tab:hover .wave path { stroke-dashoffset: 0; opacity: 1; }
 }
 
