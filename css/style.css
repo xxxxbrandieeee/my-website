@@ -446,6 +446,9 @@ a {
    gradient anchored to the bottom of the text with no height, which grows up
    to cover it. box-decoration-break: clone gives every wrapped line its own
    band, so a link spanning three lines is stroked three times over. */
+/* A title with nowhere to link to still reads as a title. */
+.news .title { color: var(--ink); }
+
 .news a {
   color: var(--ink);
   text-decoration: underline dashed var(--accent-soft);
