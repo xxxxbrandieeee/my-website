@@ -30,7 +30,7 @@
   --ui: "Instrument Sans", var(--sans);
   /* Wide enough for a sidebar that carries the news list as well as the
      profile, with a full reading column beside it. */
-  --page: 1320px;
+  --page: 1480px;
 }
 
 * { box-sizing: border-box; }
@@ -62,9 +62,12 @@ a {
 }
 
 .wrap {
+  /* Held to the left edge of the window rather than centred, so the
+     profile column sits in the same place at every width and the room
+     that is left all goes to the content. */
   max-width: var(--page);
-  margin: 0 auto;
-  padding: 0 28px;
+  margin: 0;
+  padding: 0 40px;
 }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -288,6 +291,9 @@ a {
   max-height: 250px;
   overflow-y: scroll;
   padding-right: 32px;   /* clears the rail */
+  /* A wheel or swipe over the list moves the list, and stops there: it
+     never spills over into scrolling the page behind it. */
+  overscroll-behavior: contain;
   /* The native bar is replaced by .rail, built in script. */
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -490,7 +496,7 @@ a {
   color: var(--accent-strong);
 }
 
-.thread > .lede { margin: 0 0 20px; color: var(--body-grey); }
+.thread > .lede { margin: 0 0 20px; font-size: 15px; color: var(--body-grey); }
 .thread > h3:has(+ .work) { margin-bottom: 18px; }
 
 /* --- thread tabs ------------------------------------------------ */
@@ -1051,6 +1057,8 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
      sidebar and the content column dissolve so their children can be
      interleaved. */
   .layout { display: flex; flex-direction: column; padding-top: 30px; }
+  /* The publications page goes straight to the list on a phone. */
+  .pubs .profile { display: none; }
   .card, .content { display: contents; }
   .profile { order: 1; margin-bottom: 26px; text-align: center; }
   .bio { order: 2; }
@@ -1146,3 +1154,8 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
 
   .card img.portrait { width: 140px; height: 140px; }
 }
+
+/* --- publications page ------------------------------------------ */
+
+/* The same profile column as the home page, with the list beside it. */
+.pubs .content > .section:first-child { padding-top: 0; }
