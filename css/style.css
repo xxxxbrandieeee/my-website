@@ -1171,12 +1171,3 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
 
 /* The same profile column as the home page, with the list beside it. */
 .pubs .content > .section:first-child { padding-top: 0; }
-
-/* --- reading column -------------------------------------------- */
-
-/* The column beside the profile stops short of the window's right edge:
-   85% of the room it is given, and never wider than a comfortable line.
-   Narrower windows keep the full width, since there is none to spare. */
-@media (min-width: 1100px) {
-  .content { max-width: min(900px, 85%); }
-}
