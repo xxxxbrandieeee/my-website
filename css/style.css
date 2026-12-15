@@ -22,6 +22,7 @@
   --bg: #fafbfc;
   --bar: #ffffff;
   --card-bg: #fff;
+  --chip-bg: rgba(92, 42, 109, 0.07);
   --thumb-bg: #fafbfc;
   --bar-shadow: 0 1px 0 rgba(40, 20, 50, 0.04), 0 6px 16px rgba(40, 20, 50, 0.05);
 
@@ -632,11 +633,11 @@ a {
 
 .work {
   display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 30px;
+  grid-template-columns: 150px 1fr;
+  gap: 24px;
   align-items: center;
-  padding: 24px 28px;
-  margin-bottom: 16px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
   background: var(--card-bg);
   border: 1px solid var(--accent-line);
   border-radius: 8px;
@@ -684,11 +685,11 @@ a {
 .work h4 {
   font-size: 16px;
   font-weight: 400;
-  margin: 0 0 8px;
+  margin: 0 0 5px;
   line-height: 1.4;
 }
 
-.work .authors { margin: 0 0 4px; font-size: 15px; color: var(--ink-soft); }
+.work .authors { margin: 0 0 2px; font-size: 15px; color: var(--ink-soft); }
 
 .work .authors .me {
   text-decoration: underline;
@@ -702,27 +703,27 @@ a {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 12px;
-  font-size: 16px;
+  margin: 0 0 7px;
+  font-size: 15px;
   font-style: italic;
   color: var(--body-grey);
 }
 
-.work .links { display: flex; flex-wrap: wrap; gap: 10px; }
+.work .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
 .work .links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-width: 90px;
-  height: 30px;
-  padding: 0 12px;
-  background: transparent;
-  border: 1px solid var(--accent-soft);
-  border-radius: 8px;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  /* A soft filled pill; pointing at it inverts it to the full accent. */
+  background: var(--chip-bg);
+  border: 0;
+  border-radius: 999px;
   font-family: var(--ui);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 500;
   /* Label and icon are the strong purple; the icons inherit it through
      stroke: currentColor. */
@@ -734,8 +735,8 @@ a {
    each symbol's viewBox, so nothing clips at the edges. */
 .work .links svg {
   flex-shrink: 0;
-  width: 15.4px;
-  height: 15.4px;
+  width: 12px;
+  height: 12px;
   overflow: visible;
   fill: none;
   stroke: currentColor;
@@ -744,7 +745,23 @@ a {
   stroke-linejoin: round;
 }
 
-.work .links svg.icon-code { height: 9.4px; }
+.work .links svg.icon-code { height: 7.5px; }
+
+/* Where the work was covered: a quiet last line under the links, set so
+   the space above the pills matches the space below them. */
+.work .press {
+  margin: 11px 0 0;
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.work .press a {
+  color: var(--body-grey);
+  text-decoration: underline dashed var(--accent-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 
 /* --- footer ---------------------------------------------------- */
 
@@ -896,6 +913,7 @@ a {
   --rule: #2b2434;
   --bg: #14101a;
   --card-bg: #1b1622;
+  --chip-bg: rgba(196, 154, 212, 0.14);
   --bar-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
