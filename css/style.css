@@ -30,7 +30,7 @@
   --ui: "Instrument Sans", var(--sans);
   /* Wide enough for a sidebar that carries the news list as well as the
      profile, with a full reading column beside it. */
-  --page: 1324px;
+  --page: 1300px;
 }
 
 * { box-sizing: border-box; }
@@ -62,14 +62,11 @@ a {
 }
 
 .wrap {
-  /* Held to the left edge of the window rather than centred, so the
-     profile column sits in the same place at every width and the room
-     that is left all goes to the content. */
+  /* A fixed-width page centred in the window, so the margins stay even
+     on a large screen. */
   max-width: var(--page);
-  margin: 0;
-  /* A little more room on the left, so the profile does not sit hard
-     against the window edge. */
-  padding: 0 40px 0 64px;
+  margin: 0 auto;
+  padding: 0 40px;
 }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -110,10 +107,7 @@ a {
   transform-origin: left;
 }
 
-/* The bar runs the full width of the window, so the theme switch sits at
-   the true right edge however wide the screen is. */
 .nav .wrap {
-  max-width: none;
   display: flex;
   align-items: center;
   gap: 26px;
