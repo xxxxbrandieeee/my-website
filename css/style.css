@@ -19,10 +19,10 @@
   --rule: #e4e4e4;
   /* The page carries a very light tint; the paper cards and the bar at
      the top are plain white, so they sit a step above it. */
-  --bg: #f9f7fb;
+  --bg: #fafbfc;
   --bar: #ffffff;
   --card-bg: #fff;
-  --thumb-bg: #f9f7fb;
+  --thumb-bg: #fafbfc;
   --bar-shadow: 0 1px 0 rgba(40, 20, 50, 0.04), 0 6px 16px rgba(40, 20, 50, 0.05);
 
   --sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
