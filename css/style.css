@@ -17,13 +17,13 @@
   --muted: #737373;                          /* sidebar meta, inactive nav */
   --faint: #8e8e8e;                          /* a thread tab that is not chosen */
   --rule: #e4e4e4;
-  /* Swapped: the page is plain white and the warmth sits in the bar, so
-     the tint appears only in a 60px strip at the top rather than across
-     the whole screen. */
-  --bg: #ffffff;
-  --bar: #fffefc;
+  /* The page carries a very light tint; the paper cards and the bar at
+     the top are plain white, so they sit a step above it. */
+  --bg: #f9f7fb;
+  --bar: #ffffff;
   --card-bg: #fff;
-  --thumb-bg: #fbfaf7;
+  --thumb-bg: #f9f7fb;
+  --bar-shadow: 0 1px 0 rgba(40, 20, 50, 0.04), 0 6px 16px rgba(40, 20, 50, 0.05);
 
   --sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --serif: "Cormorant Garamond", Georgia, serif;
@@ -78,8 +78,11 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 254, 252, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: saturate(180%) blur(8px);
+  /* No rule under the bar: a soft shadow marks where the page slides
+     beneath it. */
+  box-shadow: var(--bar-shadow);
 }
 
 /* The rule along the top of the nav doubles as a reading-progress track:
@@ -465,7 +468,7 @@ a {
 
 /* A quiet pointer above a section heading, set to the right edge. */
 .section-note {
-  margin: 0 0 10px;
+  margin: 0 0 2px;
   text-align: right;
   font-size: 15px;
   color: var(--muted);
@@ -894,6 +897,7 @@ a {
   --rule: #2b2434;
   --bg: #14101a;
   --card-bg: #1b1622;
+  --bar-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 :root[data-theme="dark"] .nav { background: rgba(20, 16, 26, 0.94); }
