@@ -116,7 +116,7 @@ a {
 }
 
 .nav a {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.03em;
   color: var(--muted);
@@ -394,7 +394,7 @@ a {
 
 .news .date {
   margin-right: 10px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
@@ -404,7 +404,7 @@ a {
 
 .news .kind {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -723,7 +723,7 @@ a {
   border: 0;
   border-radius: 999px;
   font-family: var(--ui);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   /* Label and icon are the strong purple; the icons inherit it through
      stroke: currentColor. */
@@ -769,9 +769,9 @@ a {
   border-top: 1px solid var(--rule);
   margin-top: 40px;
   padding: 24px 0 48px;
-  font-size: 16px;
-  font-weight: 300;
-  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 /* --- scroll reveal ---------------------------------------------- */
@@ -1099,7 +1099,7 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
   /* --- sections ------------------------------------------------- */
 
   .section { padding: 26px 0; }
-  .section > h2 { font-size: 23px; gap: 10px; }
+  .section > h2 { gap: 10px; }
   .section > h2 svg { width: 19px; height: 19px; }
 
   /* No nested scroller on a phone: the list either shows its first few
@@ -1145,7 +1145,6 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
   }
   .tab[aria-selected="true"] { border-left-color: var(--accent-strong); }
   .tab .label { margin-bottom: 10px; }
-  .tab .title { font-size: 16.5px; }
 
   /* --- works ---------------------------------------------------- */
 
