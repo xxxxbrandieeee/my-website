@@ -451,6 +451,16 @@ a {
 
 /* --- research threads ------------------------------------------ */
 
+/* A quiet pointer under a section heading, set to the right edge. */
+.section-note {
+  margin: -12px 0 12px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.section-note a { color: inherit; }
+
 /* Each thread is a short argument followed by its evidence: a one-word
    label, the question it asks, a paragraph, then the papers as cards. */
 .thread { margin-top: 44px; }
