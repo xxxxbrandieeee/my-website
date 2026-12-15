@@ -183,9 +183,9 @@
       <p>To this end, I collaborate with researchers in the cognitive sciences, humanities, and social sciences. Leveraging HCI and AI expertise, I build AI systems with varying design choices (e.g., <a href="https://criticalthinking-ai.app/" target="_blank" rel="noopener">time</a>, <a href="https://closereading-ai.app/" target="_blank" rel="noopener">language</a>, <a href="https://aclanthology.org/2024.emnlp-main.711/" target="_blank" rel="noopener">training</a>, interaction design) and evaluate how they shape the way people think when consuming information (e.g., <a href="https://closereading-ai.app/" target="_blank" rel="noopener">close reading</a>, <a href="https://criticalthinking-ai.app/" target="_blank" rel="noopener">information seeking</a>) and producing it (e.g., <a href="https://criticalthinking-ai.app/" target="_blank" rel="noopener">writing</a>, images).</p>
     </section>
 
-  <!-- ================= MAIN RESEARCH THREADS ================= -->
+  <!-- ================= RESEARCH THREADS ================= -->
   <section class="section" id="research">
-    <h2><svg aria-hidden="true"><use href="#i-bookmark"/></svg>MAIN RESEARCH THREADS</h2>
+    <h2><svg aria-hidden="true"><use href="#i-bookmark"/></svg>RESEARCH THREADS</h2>
     <p class="section-note"><a href="paper.html">See all publications <span aria-hidden="true">&rarr;</span></a></p>
 
     <section class="thread">
@@ -280,8 +280,8 @@
       </article>
     </section>
 
-    <section class="thread">
-      <h3><span class="label">More</span>Other selected work</h3>
+    <section class="thread other">
+      <h3>Other selected works</h3>
 
       <article class="work">
         <img class="thumb" src="assets/work-content-creation.png" alt="">
@@ -435,7 +435,7 @@
   var pending = [];
   if (!still) {
     pending = Array.prototype.slice.call(
-      document.querySelectorAll('.section > h2, .work'));
+      document.querySelectorAll('.section > h2'));
     pending.forEach(function (el) { el.classList.add('reveal'); });
   }
 
@@ -591,6 +591,84 @@
   measure();
   sync();
   window.addEventListener('load', function () { measure(); sync(); });
+})();
+
+// The research threads become tabs: one thread on show at a time, each tab
+// built from that thread's own heading. Without script the threads simply
+// stack, headings and all.
+(function () {
+  var section = document.getElementById('research');
+  if (!section) return;
+  var threads = Array.prototype.slice.call(section.querySelectorAll('.thread'));
+  if (threads.length < 2) return;
+
+  var list = document.createElement('div');
+  list.className = 'tabs';
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'Research threads');
+
+  var tabs = threads.map(function (thread, i) {
+    var h = thread.querySelector('h3');
+    var label = h.querySelector('.label');
+    var title = h.lastChild.textContent;
+
+    var tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'tab' + (thread.classList.contains('other') ? ' other' : '');
+    tab.id = 'thread-tab-' + (i + 1);
+    tab.setAttribute('role', 'tab');
+
+    if (label) {
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = '0' + (i + 1);
+      var lab = document.createElement('span');
+      lab.className = 'label';
+      lab.textContent = label.textContent;
+      tab.appendChild(num);
+      tab.appendChild(lab);
+    }
+    var t = document.createElement('span');
+    t.className = 'title';
+    t.textContent = title;
+    tab.appendChild(t);
+
+    thread.id = thread.id || 'thread-' + (i + 1);
+    thread.setAttribute('role', 'tabpanel');
+    thread.setAttribute('aria-labelledby', tab.id);
+    tab.setAttribute('aria-controls', thread.id);
+
+    tab.addEventListener('click', function () { select(i); });
+    list.appendChild(tab);
+    return tab;
+  });
+
+  function select(n, focus) {
+    tabs.forEach(function (tab, i) {
+      var on = i === n;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      threads[i].hidden = !on;
+    });
+    if (focus) tabs[n].focus();
+  }
+
+  // Arrow keys move between tabs, as the tab pattern expects.
+  list.addEventListener('keydown', function (e) {
+    var at = tabs.indexOf(document.activeElement);
+    if (at < 0) return;
+    var to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? at + 1
+           : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? at - 1
+           : e.key === 'Home' ? 0
+           : e.key === 'End' ? tabs.length - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    select((to + tabs.length) % tabs.length, true);
+  });
+
+  threads[0].parentNode.insertBefore(list, threads[0]);
+  section.classList.add('tabbed');
+  select(0);
 })();
 
 // On a phone the news list folds to its first few entries behind a button.
