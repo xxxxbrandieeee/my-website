@@ -240,7 +240,7 @@ a {
 
 /* No measure cap: the bio shares the content column with news and works, and
    a narrower paragraph read as a misalignment rather than as good typography. */
-.bio p { margin: 0 0 18px; }
+.bio p { margin: 0 0 16px; font-size: 15px; }
 .bio ul { list-style: none; padding: 0; margin: 0; }
 
 .bio li {
@@ -387,7 +387,7 @@ a {
    then the sentence at the full width of the column. */
 .news p {
   margin: 0 0 16px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--body-grey);
 }
@@ -751,7 +751,7 @@ a {
    the space above the pills matches the space below them. */
 .work .press {
   margin: 11px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.2;
   color: var(--muted);
 }
