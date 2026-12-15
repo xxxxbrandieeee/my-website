@@ -80,7 +80,6 @@ a {
   z-index: 10;
   background: rgba(255, 254, 252, 0.96);
   backdrop-filter: saturate(180%) blur(8px);
-  border-bottom: 1px solid var(--rule);
 }
 
 /* The rule along the top of the nav doubles as a reading-progress track:
@@ -905,14 +904,15 @@ a {
 /* --- theme toggle ----------------------------------------------- */
 
 .theme-toggle {
-  margin-left: auto;         /* pins the control to the right of the bar */
+  /* Sits with the menu links as one more item, with no box of its own. */
+  margin-left: -4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid var(--accent-line);
+  border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--accent-strong);
