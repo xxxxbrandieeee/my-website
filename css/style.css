@@ -30,7 +30,7 @@
   --ui: "Instrument Sans", var(--sans);
   /* Wide enough for a sidebar that carries the news list as well as the
      profile, with a full reading column beside it. */
-  --page: 1300px;
+  --page: 1324px;
 }
 
 * { box-sizing: border-box; }
@@ -67,7 +67,9 @@ a {
      that is left all goes to the content. */
   max-width: var(--page);
   margin: 0;
-  padding: 0 40px;
+  /* A little more room on the left, so the profile does not sit hard
+     against the window edge. */
+  padding: 0 40px 0 64px;
 }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
