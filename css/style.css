@@ -105,7 +105,10 @@ a {
   transform-origin: left;
 }
 
+/* The bar runs the full width of the window, so the theme switch sits at
+   the true right edge however wide the screen is. */
 .nav .wrap {
+  max-width: none;
   display: flex;
   align-items: center;
   gap: 26px;
@@ -509,7 +512,7 @@ a {
   gap: 28px;
   /* Below the rule, a little more than the 16px that separates one paper
      card from the next, so the description has room to breathe. */
-  margin: 0 0 17px;
+  margin: -6px 0 22px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -616,7 +619,7 @@ a {
   white-space: nowrap;
 }
 
-.tabbed .thread > .lede { margin-bottom: 17px; color: var(--body-grey); }
+.tabbed .thread > .lede { margin-bottom: 22px; color: var(--body-grey); }
 
 @media (prefers-reduced-motion: no-preference) {
   .tabbed .thread:not([hidden]) { animation: thread-in 0.3s ease-out; }
@@ -904,8 +907,8 @@ a {
 /* --- theme toggle ----------------------------------------------- */
 
 .theme-toggle {
-  /* Sits with the menu links as one more item, with no box of its own. */
-  margin-left: -4px;
+  /* A quiet grey icon at the far right, with no box of its own. */
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -915,7 +918,7 @@ a {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--accent-strong);
+  color: var(--muted);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -1048,7 +1051,7 @@ a:active { background-color: var(--accent-wash); color: var(--on-wash); }
     flex-shrink: 0;      /* the flex row was squeezing it to 19px */
     width: 40px;
     height: 40px;
-    margin-left: 8px;
+    margin-left: auto;
   }
 
   /* --- profile -------------------------------------------------- */
