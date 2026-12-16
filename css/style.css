@@ -206,7 +206,7 @@ a {
 }
 
 .card .role,
-.card .affil { font-style: italic; font-size: 15px; margin: 0; color: var(--muted); }
+.card .affil { font-size: 15px; margin: 0; color: var(--muted); }
 .card .email {
   display: flex;
   align-items: center;
