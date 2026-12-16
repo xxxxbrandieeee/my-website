@@ -1,10 +1,10 @@
 :root {
-  --accent-strong: #2d3c83;
-  --accent-soft: #9aa5d6;
-  --accent-line: rgba(45, 60, 131, 0.15);    /* card boundary */
-  --accent-shadow: rgba(45, 60, 131, 0.05);
-  --accent-shadow-lift: rgba(45, 60, 131, 0.12);
-  --on-accent: #fff;                         /* text on a filled blue */
+  --accent-strong: #4b3186;
+  --accent-soft: #a99cc5;
+  --accent-line: rgba(75, 49, 134, 0.15);    /* card boundary */
+  --accent-shadow: rgba(75, 49, 134, 0.05);
+  --accent-shadow-lift: rgba(75, 49, 134, 0.12);
+  --on-accent: #fff;                         /* text on a filled accent */
 
   --accent-wash: rgba(247, 208, 70, 0.45);   /* the highlighter */
   --marker: rgba(247, 208, 70, 0.85);        /* the rail thumb */
@@ -22,7 +22,7 @@
   --bg: #fafbfc;
   --bar: #ffffff;
   --card-bg: #fff;
-  --chip-bg: rgba(45, 60, 131, 0.07);
+  --chip-bg: rgba(75, 49, 134, 0.07);
   --thumb-bg: #fafbfc;
   --bar-shadow: 0 1px 0 rgba(20, 28, 60, 0.04), 0 6px 16px rgba(20, 28, 60, 0.05);
 
@@ -312,7 +312,7 @@ a {
 
 /* --- the news rail ---------------------------------------------- */
 
-/* The scroller is a spine rather than a bar: a thin rule that fills blue
+/* The scroller is a spine rather than a bar: a thin rule that fills with the accent
    behind you as you read, with a single marker at the head. */
 
 .news-scroll { position: relative; }
@@ -505,7 +505,7 @@ a {
 /* --- thread tabs ------------------------------------------------ */
 
 /* Built in script from the thread headings. A plain row: the category
-   word, the question under it, and a rule along the foot that turns blue
+   word, the question under it, and a rule along the foot that turns to the accent
    under the chosen thread. Everything hangs from the top edge. */
 .tabs {
   display: flex;
@@ -723,7 +723,7 @@ a {
   font-family: var(--ui);
   font-size: 13px;
   font-weight: 500;
-  /* Label and icon are the strong blue; the icons inherit it through
+  /* Label and icon are the strong accent; the icons inherit it through
      stroke: currentColor. */
   color: var(--accent-strong);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
@@ -887,13 +887,13 @@ a {
    attribute rather than the media query lets the toggle override the system. */
 
 :root[data-theme="dark"] {
-  /* Same two roles, lifted for a dark ground: the strong blue carries
-     text, the soft blue stays behind it on borders. The highlighter has
+  /* Same two roles, lifted for a dark ground: the strong accent carries
+     text, the soft accent stays behind it on borders. The highlighter has
      to go nearly opaque here, because a translucent yellow over a dark
      ground reads as brown — so what sits in it flips to dark ink. */
-  --accent-strong: #a9b8f5;
-  --accent-soft: #6672ad;
-  --accent-line: rgba(169, 184, 245, 0.18);
+  --accent-strong: #b9a8f2;
+  --accent-soft: #7566b0;
+  --accent-line: rgba(185, 168, 242, 0.18);
   --accent-shadow: rgba(0, 0, 0, 0.35);
   --accent-shadow-lift: rgba(0, 0, 0, 0.55);
   --on-accent: #10131a;
@@ -911,7 +911,7 @@ a {
   --rule: #252b38;
   --bg: #10131a;
   --card-bg: #171b24;
-  --chip-bg: rgba(169, 184, 245, 0.14);
+  --chip-bg: rgba(185, 168, 242, 0.14);
   --bar-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
