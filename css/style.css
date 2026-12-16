@@ -198,7 +198,7 @@ a {
 
 .card h1 {
   font-family: var(--serif);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 30px;
   line-height: 1.1;
   color: var(--accent-strong);
@@ -446,7 +446,7 @@ a {
 .news a {
   color: var(--ink);
   text-decoration: underline dashed var(--accent-soft);
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 
   background-image: linear-gradient(var(--accent-wash), var(--accent-wash));
