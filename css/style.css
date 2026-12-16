@@ -396,7 +396,7 @@ a {
 .news .date {
   margin-right: 10px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   color: var(--muted);
@@ -406,7 +406,7 @@ a {
 .news .kind {
   font-family: var(--sans);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--accent-strong);
