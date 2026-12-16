@@ -1,10 +1,10 @@
 :root {
-  --accent-strong: #5c2a6d;
-  --accent-soft: #b48fc4;
-  --accent-line: rgba(92, 42, 109, 0.15);    /* card boundary */
-  --accent-shadow: rgba(92, 42, 109, 0.05);
-  --accent-shadow-lift: rgba(92, 42, 109, 0.12);
-  --on-accent: #fff;                         /* text on a filled purple */
+  --accent-strong: #2d3c83;
+  --accent-soft: #9aa5d6;
+  --accent-line: rgba(45, 60, 131, 0.15);    /* card boundary */
+  --accent-shadow: rgba(45, 60, 131, 0.05);
+  --accent-shadow-lift: rgba(45, 60, 131, 0.12);
+  --on-accent: #fff;                         /* text on a filled blue */
 
   --accent-wash: rgba(247, 208, 70, 0.45);   /* the highlighter */
   --marker: rgba(247, 208, 70, 0.85);        /* the rail thumb */
@@ -22,13 +22,13 @@
   --bg: #fafbfc;
   --bar: #ffffff;
   --card-bg: #fff;
-  --chip-bg: rgba(92, 42, 109, 0.07);
+  --chip-bg: rgba(45, 60, 131, 0.07);
   --thumb-bg: #fafbfc;
-  --bar-shadow: 0 1px 0 rgba(40, 20, 50, 0.04), 0 6px 16px rgba(40, 20, 50, 0.05);
+  --bar-shadow: 0 1px 0 rgba(20, 28, 60, 0.04), 0 6px 16px rgba(20, 28, 60, 0.05);
 
-  --sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --ui: "Instrument Sans", var(--sans);
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --ui: var(--sans);
   /* Wide enough for a sidebar that carries the news list as well as the
      profile, with a full reading column beside it. */
   --page: 1300px;
@@ -266,10 +266,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  /* The face only comes in regular and bold. A hairline stroke in the
-     text's own colour gives the weight in between. */
-  font-weight: 400;
-  -webkit-text-stroke: 0.45px currentColor;
+  font-weight: 500;
   font-size: 24px;
   letter-spacing: 0.02em;
   color: var(--accent-strong);
@@ -314,7 +311,7 @@ a {
 
 /* --- the news rail ---------------------------------------------- */
 
-/* The scroller is a spine rather than a bar: a thin rule that fills purple
+/* The scroller is a spine rather than a bar: a thin rule that fills blue
    behind you as you read, with a single marker at the head. */
 
 .news-scroll { position: relative; }
@@ -507,7 +504,7 @@ a {
 /* --- thread tabs ------------------------------------------------ */
 
 /* Built in script from the thread headings. A plain row: the category
-   word, the question under it, and a rule along the foot that turns purple
+   word, the question under it, and a rule along the foot that turns blue
    under the chosen thread. Everything hangs from the top edge. */
 .tabs {
   display: flex;
@@ -584,7 +581,7 @@ a {
   transition: stroke-dashoffset 0.8s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.12s;
 }
 
-.tab .title { font-size: 17px; font-weight: 400; -webkit-text-stroke: 0.4px currentColor; line-height: 1.3; }
+.tab .title { font-size: 17px; font-weight: 500; line-height: 1.3; }
 
 /* A thread that is neither chosen nor pointed at recedes: its question
    goes faint and its category drops to the light accent. Choosing or
@@ -725,7 +722,7 @@ a {
   font-family: var(--ui);
   font-size: 13px;
   font-weight: 500;
-  /* Label and icon are the strong purple; the icons inherit it through
+  /* Label and icon are the strong blue; the icons inherit it through
      stroke: currentColor. */
   color: var(--accent-strong);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
@@ -889,35 +886,35 @@ a {
    attribute rather than the media query lets the toggle override the system. */
 
 :root[data-theme="dark"] {
-  /* Same two roles, lifted for a dark ground: the strong purple carries
-     text, the soft purple stays behind it on borders. The highlighter has
+  /* Same two roles, lifted for a dark ground: the strong blue carries
+     text, the soft blue stays behind it on borders. The highlighter has
      to go nearly opaque here, because a translucent yellow over a dark
      ground reads as brown — so what sits in it flips to dark ink. */
-  --accent-strong: #c49ad4;
-  --accent-soft: #8a6b99;
-  --accent-line: rgba(196, 154, 212, 0.18);
+  --accent-strong: #a9b8f5;
+  --accent-soft: #6672ad;
+  --accent-line: rgba(169, 184, 245, 0.18);
   --accent-shadow: rgba(0, 0, 0, 0.35);
   --accent-shadow-lift: rgba(0, 0, 0, 0.55);
-  --on-accent: #14101a;
+  --on-accent: #10131a;
 
   --accent-wash: rgba(247, 208, 70, 0.82);
   --marker: rgba(247, 208, 70, 0.78);
   --marker-strong: #f7d046;
-  --on-wash: #14101a;
+  --on-wash: #10131a;
 
-  --ink: #ece8f0;
-  --ink-soft: rgba(236, 232, 240, 0.72);
-  --body-grey: #b6aec1;
-  --muted: #8d8496;
-  --faint: #6d6577;
-  --rule: #2b2434;
-  --bg: #14101a;
-  --card-bg: #1b1622;
-  --chip-bg: rgba(196, 154, 212, 0.14);
+  --ink: #e8ebf2;
+  --ink-soft: rgba(232, 235, 242, 0.72);
+  --body-grey: #aeb4c4;
+  --muted: #858b9c;
+  --faint: #656b7b;
+  --rule: #252b38;
+  --bg: #10131a;
+  --card-bg: #171b24;
+  --chip-bg: rgba(169, 184, 245, 0.14);
   --bar-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
-:root[data-theme="dark"] .nav { background: rgba(20, 16, 26, 0.94); }
+:root[data-theme="dark"] .nav { background: rgba(16, 19, 26, 0.94); }
 
 /* The paper thumbnails are artwork on white, so keep their mount white on
    a dark ground rather than letting the figures glare. */
