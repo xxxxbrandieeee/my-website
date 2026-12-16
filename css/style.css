@@ -241,6 +241,7 @@ a {
 /* No measure cap: the bio shares the content column with news and works, and
    a narrower paragraph read as a misalignment rather than as good typography. */
 .bio p { margin: 0 0 16px; font-size: 15.5px; }
+.bio strong { font-weight: 600; }
 .bio ul { list-style: none; padding: 0; margin: 0; }
 
 .bio li {
