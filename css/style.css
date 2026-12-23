@@ -218,6 +218,22 @@ a {
   color: var(--muted);
 }
 
+.card .email a { cursor: copy; }
+
+/* The word that confirms the address was copied. */
+.card .email .copied {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--on-wash);
+  background: var(--accent-wash);
+  border-radius: 3px;
+  padding: 3px 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.card .email .copied:empty { display: none; }
+.card .email .copied.on { opacity: 1; }
+
 .card .email .mail {
   width: 16px;
   height: 16px;
